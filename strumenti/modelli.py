@@ -14,18 +14,19 @@ from PIL import Image, ImageDraw, ImageOps
 from genera import *
 import fregi
 
-def altezza(verticale): return 1920 if verticale else 1350
+# TikTok ritaglia le foto 9:16 sui telefoni alti: le pagine verticali sono 3:4.
+def altezza(verticale): return 1440 if verticale else 1350
 
 def firma(img, d, H, piede=140):
     draw_logo(img, W/2, H-piede, 96, TERRA)
 
-def foto(percorso, uscita, titolo=None, occhiello=None, verticale=False, finestra=False):
+def foto(percorso, uscita, titolo=None, occhiello=None, verticale=False, finestra=False, H=None):
     """Stile scelto il 9/12/2026: bordo stretto, foto grande, ghirigori in trasparenza."""
-    H = altezza(verticale)
+    H = H or altezza(verticale)
     img = Image.new("RGB", (W, H), CREMA); d = ImageDraw.Draw(img)
     d.rectangle([15, 15, W-16, H-16], outline=LINEA_SCURA, width=1)
     sotto = 270 if titolo else 190
-    if verticale: sotto += 140               # TikTok copre il bordo basso
+    if H == 1920: sotto += 140               # video: TikTok copre il bordo basso
     x0, y0, x1, y1 = 34, 34, W-34, H-sotto
     if not finestra:
         im = ImageOps.exif_transpose(Image.open(percorso)).convert("RGB")
@@ -48,7 +49,7 @@ def foto(percorso, uscita, titolo=None, occhiello=None, verticale=False, finestr
     return img, (x0, y0, x1-x0, y1-y0)
 
 def video(percorso, uscita, titolo=None, occhiello=None):
-    fondo, (x, y, w, h) = foto(None, None, titolo, occhiello, verticale=True, finestra=True)
+    fondo, (x, y, w, h) = foto(None, None, titolo, occhiello, verticale=True, finestra=True, H=1920)
     w -= w % 2; h -= h % 2
     with tempfile.TemporaryDirectory() as tmp:
         p = os.path.join(tmp, "fondo.png"); fondo.save(p)
@@ -62,7 +63,7 @@ def video(percorso, uscita, titolo=None, occhiello=None):
                         "-c:v","libx264","-crf","21","-c:a","aac","-movflags","+faststart",uscita], check=True)
 
 def testata(img, d, dati, verticale):
-    y = 230 if verticale else 124
+    y = 140 if verticale else 124
     if dati.get("occhiello"):
         sp_text(d, (W/2, y), dati["occhiello"].upper(), f(SANS,20), TERRA, 9, center=True); y += 52
     for chiave, font in (("titolo", SERIF), ("titolo_corsivo", SERIF_IT)):
@@ -96,7 +97,7 @@ def blocchi_menu(d, dati, k=1.0):
 def pagine(dati, tipo, cartella, verticale=False):
     H = altezza(verticale); os.makedirs(cartella, exist_ok=True)
     prova = ImageDraw.Draw(Image.new("RGB",(10,10)))
-    limite = H - (400 if verticale else 235)
+    limite = H - 235
     inizio = testata(*base(H), dati, verticale)
     k = 1.0
     if tipo == "menu":                      # se basta stringere un poco, una pagina sola
@@ -125,7 +126,7 @@ def pagine(dati, tipo, cartella, verticale=False):
                     d.text((W/2, yy), r[0], font=r[1], fill=r[2], anchor="ma")
                     yy += 52 if tipo == "testo" else round((50 if r[1].size == round(38*k) else 38)*k)
             y += alt
-        basso = H - (270 if verticale else 150)
+        basso = H - 150
         firma(img, d, H, H-basso)
         if dati.get("piede") and n == len(gruppi):
             d.text((W/2, basso-92), dati["piede"], font=f(SERIF_IT,24,400), fill=TERRA, anchor="ma")
