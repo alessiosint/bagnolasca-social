@@ -1,0 +1,106 @@
+{
+ "occhiello": "31 dicembre",
+ "titolo": "Capodanno in tenuta",
+ "sezioni": [
+  {
+   "nome": "Antipasto",
+   "piatti": [
+    {
+     "nome": "Gamberi reali in pasta kataifi",
+     "nota": "su salsa allo zafferano e germogli verdi"
+    },
+    {
+     "nome": "Sformatino ai funghi porcini e bitto"
+    },
+    {
+     "nome": "Carpaccio di tonno rosso tonnato",
+     "nota": "con capperi di Pantelleria e gel al nero di seppia"
+    }
+   ]
+  },
+  {
+   "nome": "Primo",
+   "piatti": [
+    {
+     "nome": "Riso Carnaroli al brodo di fieno",
+     "nota": "con erbe aromatiche, crema di melanzane e pomodori confit"
+    },
+    {
+     "nome": "Millefoglie di pasta fresca",
+     "nota": "con salmone norvegese, zucchine e julienne di formaggio francese"
+    }
+   ]
+  },
+  {
+   "nome": "Secondo",
+   "piatti": [
+    {
+     "nome": "Stracotto al vino rosso",
+     "nota": "con patate duchessa e fiori eduli"
+    }
+   ]
+  },
+  {
+   "nome": "Dolce",
+   "piatti": [
+    {
+     "nome": "Panettone e pandoro",
+     "nota": "con crema al mascarpone e cioccolato"
+    }
+   ]
+  },
+  {
+   "nome": "Dopo la mezzanotte",
+   "piatti": [
+    {
+     "nome": "Cotechino e lenticchie"
+    }
+   ]
+  }
+ ],
+ "prezzo": "110 euro a persona",
+ "compreso": "con vino, spumante per il brindisi e DJ set",
+ "pagine": [
+  {
+   "occhiello": "nel menù",
+   "titolo": "La pasta kataifi",
+   "testo": [
+    "Fili sottilissimi di pasta, simili a capelli d'angelo, tipici della cucina greca e mediorientale.",
+    "In cottura diventano dorati e croccanti. Li trovate attorno ai gamberi reali."
+   ]
+  },
+  {
+   "occhiello": "nel menù",
+   "titolo": "Il Bitto",
+   "testo": [
+    "È un formaggio della Valtellina che prende il nome da un torrente. Si produce solo d'estate, in alpeggio, con latte crudo, e può stagionare oltre dieci anni.",
+    "Nello sformatino incontra i funghi porcini."
+   ]
+  },
+  {
+   "occhiello": "nel menù",
+   "titolo": "I capperi di Pantelleria",
+   "testo": [
+    "Sono i boccioli del cappero, raccolti a mano prima che si aprano e lasciati maturare sotto sale marino.",
+    "Accompagnano il carpaccio di tonno rosso."
+   ]
+  },
+  {
+   "occhiello": "dopo la mezzanotte",
+   "titolo": "Cotechino e lenticchie",
+   "testo": [
+    "Nell'antica Roma, a fine anno, si regalavano sacchetti di lenticchie.",
+    "La loro forma ricorda le monete: portarle in tavola è un augurio di prosperità per l'anno che comincia."
+   ]
+  },
+  {
+   "occhiello": "la serata",
+   "titolo": "DJ set e si balla",
+   "testo": [
+    "Una bottiglia di rosso Verona e una di bianco ogni tre persone.",
+    "Spumante per il brindisi, compreso: una bottiglia ogni quattro persone. Drink a 10 euro.",
+    "110 euro a persona. Per prenotare, scriveteci."
+   ]
+  }
+ ]
+}

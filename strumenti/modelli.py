@@ -109,8 +109,11 @@ def pagine(dati, tipo, cartella, verticale=False):
         blocchi = list(blocchi_testo(prova, dati))
     gruppi, g, y = [], [], inizio
     for i, b in enumerate(blocchi):
-        # il nome di una sezione non resta solo in fondo alla pagina
-        serve = b[1] + (blocchi[i+1][1] if b[2] and i+1 < len(blocchi) else 0)
+        # una sezione non si spezza tra due pagine, se in una pagina ci sta
+        serve = b[1]
+        if b[2]:
+            j = i+1
+            while j < len(blocchi) and not blocchi[j][2]: serve += blocchi[j][1]; j += 1
         if g and y+serve > limite: gruppi.append(g); g, y = [], inizio
         g.append(b); y += b[1]
     gruppi.append(g)
@@ -129,7 +132,7 @@ def pagine(dati, tipo, cartella, verticale=False):
         basso = H - 150
         firma(img, d, H, H-basso)
         if dati.get("piede") and n == len(gruppi):
-            d.text((W/2, basso-92), dati["piede"], font=f(SERIF_IT,24,400), fill=TERRA, anchor="ma")
+            d.text((W/2, basso-108), dati["piede"], font=f(SERIF_IT,38,400), fill=TERRA_SCURO, anchor="ma")
         p = os.path.join(cartella, f"{n:02d}.jpg"); img.save(p, quality=93); uscite.append(p)
     return uscite
 
