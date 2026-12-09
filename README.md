@@ -1,0 +1,1 @@
+# bagnolasca-social
