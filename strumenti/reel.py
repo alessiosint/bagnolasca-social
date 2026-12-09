@@ -4,7 +4,8 @@ from PIL import Image, ImageDraw, ImageOps, ImageFilter
 from genera import *
 import fregi
 H,FPS=1920,30
-BOX=(34,34,W-34,1736)
+BOX=(0,0,W,H)                      # foto a tutto schermo: Instagram taglia i lati sui telefoni alti
+SICURA=(96,300,W-96,1600)          # ghirigori, titolo e logo stanno qui dentro (feed 4:5, didascalia, tasti)
 BW,BH=BOX[2]-BOX[0],BOX[3]-BOX[1]
 DUR,SFUMA,FINE=3.0,0.55,2.8
 
@@ -28,27 +29,28 @@ def inquadra(im,i,t):
     dx=max(0,min(dx,im.width-w)); dy=(im.height-h)*0.5
     return im.resize((BW,BH),Image.BICUBIC,box=(dx,dy,dx+w,dy+h))
 
-def cornice():
-    img=Image.new("RGB",(W,H),CREMA); d=ImageDraw.Draw(img)
-    d.rectangle([15,15,W-16,H-16],outline=LINEA_SCURA,width=1)
-    draw_logo(img,W/2,1805,88,TERRA)
-    sp_text(d,(W/2,1866),LUOGO,f(SANS,17),TERRA,8,center=True)
-    return img
+def marchio():
+    """Logo e luogo in chiaro, con ombra, sopra la foto."""
+    m=Image.new("L",(W,H),0); draw_logo(m,W/2,1446,112,(255,255,255))
+    t=Image.new("RGBA",(W,H),CREMA_CHIARA+(0,)); t.putalpha(m)
+    sp_text(ImageDraw.Draw(t),(W/2,1524),LUOGO,f(SANS,18),CREMA_CHIARA+(255,),8,center=True)
+    o=Image.new("RGBA",(W,H),(10,6,2,0))
+    o.putalpha(t.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point([min(255,int(v*2.2)) for v in range(256)]))
+    o.alpha_composite(t); return o
 
 def titolo_strato(titolo,occhiello):
     s=Image.new("RGBA",(W,H),(0,0,0,0)); o=Image.new("RGBA",(W,H),(0,0,0,0))
     for img,col in ((o,(10,6,20,210)),(s,CREMA_CHIARA+(255,))):
         d=ImageDraw.Draw(img)
-        if occhiello: sp_text(d,(W/2,350),occhiello.upper(),f(SANS,24),col,10,center=True)
+        if occhiello: sp_text(d,(W/2,430),occhiello.upper(),f(SANS,24),col,10,center=True)
         dim=76
-        while d.textlength(titolo,font=f(SERIF_IT,dim,400))>BW-200 and dim>40: dim-=2
-        d.text((W/2,400),titolo,font=f(SERIF_IT,dim,400),fill=col,anchor="ma")
+        while d.textlength(titolo,font=f(SERIF_IT,dim,400))>SICURA[2]-SICURA[0]-120 and dim>40: dim-=2
+        d.text((W/2,480),titolo,font=f(SERIF_IT,dim,400),fill=col,anchor="ma")
     o=o.filter(ImageFilter.GaussianBlur(9)); o.alpha_composite(s); return o
 
 def chiusura(q):
     img=Image.new("RGB",(W,H),CREMA); d=ImageDraw.Draw(img)
-    d.rectangle([15,15,W-16,H-16],outline=LINEA_SCURA,width=1)
-    m=fregi.strato((W,H),(34,34,W-34,H-34),morbido(q/0.7),1.0)
+    m=fregi.strato((W,H),SICURA,morbido(q/0.7),1.0)
     img.paste(LINEA_SCURA,(0,0),m)
     a=int(255*morbido((q-0.15)/0.45))
     draw_logo(img,W/2,790,330,TERRA,a)
@@ -62,13 +64,13 @@ def main():
     a=argparse.ArgumentParser(); a.add_argument("uscita"); a.add_argument("foto",nargs="+")
     a.add_argument("--titolo"); a.add_argument("--occhiello"); a=a.parse_args()
     ims=[prepara(p) for p in a.foto]; n=len(ims)
-    fondo=cornice()
+    logo=marchio()
     tit=titolo_strato(a.titolo,a.occhiello) if a.titolo else None
     passo=DUR-SFUMA; inizio_fine=n*passo; totale=inizio_fine+FINE
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
         "-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-shortest","-c:v","libx264","-preset","medium","-crf","20",
         "-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart",a.uscita],stdin=subprocess.PIPE)
-    pieno=fregi.strato((W,H),BOX)
+    pieno=fregi.strato((W,H),SICURA)
     ombra=pieno.filter(ImageFilter.GaussianBlur(2.5)).point([int(v*0.45) for v in range(256)])
     for k in range(int(totale*FPS)):
         t=k/FPS
@@ -78,10 +80,10 @@ def main():
             prima=inquadra(ims[i-1],i-1,min(1,(loc+passo)/DUR))
             foto=Image.blend(prima,foto,morbido(loc/SFUMA))
         q=morbido(t/1.6)
-        if q<1:
-            img=fondo.copy(); img.paste(foto,BOX[:2]); fregi.applica(img,BOX,q)
-        else:
-            img=fondo.copy(); img.paste(foto,BOX[:2]); img.paste((30,18,10),(1,2),ombra); img.paste(fregi.ORO,(0,0),pieno)
+        img=foto.copy()
+        if q<1: fregi.applica(img,SICURA,q)
+        else: img.paste((30,18,10),(1,2),ombra); img.paste(fregi.ORO,(0,0),pieno)
+        img.paste(logo,(0,0),logo)
         if tit:
             al=morbido((t-0.5)/0.7)*(1-morbido((t-passo*1.0)/0.5))
             if al>0:

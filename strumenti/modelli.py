@@ -49,17 +49,18 @@ def foto(percorso, uscita, titolo=None, occhiello=None, verticale=False, finestr
     return img, (x0, y0, x1-x0, y1-y0)
 
 def video(percorso, uscita, titolo=None, occhiello=None):
-    fondo, (x, y, w, h) = foto(None, None, titolo, occhiello, verticale=True, finestra=True, H=1920)
-    w -= w % 2; h -= h % 2
+    """Filmato a tutto schermo 9:16: logo, titolo e ghirigori nella zona che il telefono non taglia."""
+    import reel
+    sopra = Image.new("RGBA", (W, 1920), fregi.ORO+(0,))
+    sopra.putalpha(fregi.strato(sopra.size, reel.SICURA))
+    sopra.alpha_composite(reel.marchio())
+    if titolo: sopra.alpha_composite(reel.titolo_strato(titolo, occhiello))
     with tempfile.TemporaryDirectory() as tmp:
-        p = os.path.join(tmp, "fondo.png"); fondo.save(p)
-        sopra = Image.new("RGBA", fondo.size, fregi.ORO+(0,))
-        sopra.putalpha(fregi.strato(fondo.size, (x, y, x+w, y+h)))
-        q = os.path.join(tmp, "fregi.png"); sopra.save(q)
-        filtro = (f"[1:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}[v];"
-                  f"[0:v][v]overlay={x}:{y}:shortest=1[b];[b][2:v]overlay=0:0,format=yuv420p[o]")
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-loop","1","-i",p,"-i",percorso,"-i",q,
-                        "-filter_complex",filtro,"-map","[o]","-map","1:a?","-r","30",
+        q = os.path.join(tmp, "sopra.png"); sopra.save(q)
+        filtro = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[v];"
+                  "[v][1:v]overlay=0:0,format=yuv420p[o]")
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",percorso,"-i",q,
+                        "-filter_complex",filtro,"-map","[o]","-map","0:a?","-r","30",
                         "-c:v","libx264","-crf","21","-c:a","aac","-movflags","+faststart",uscita], check=True)
 
 def testata(img, d, dati, verticale):
