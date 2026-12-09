@@ -22,7 +22,7 @@ def foto(percorso, uscita, titolo=None, occhiello=None, verticale=False, finestr
     H = altezza(verticale)
     img, d = base(H)
     alto = 210 if verticale else 84          # TikTok copre il bordo alto
-    sotto = 330 if titolo else 215
+    sotto = 330 if titolo else 250
     if verticale: sotto += 170               # e quello basso
     box_w, box_h = W-168, H-alto-sotto
     if finestra:                             # per i video: lascia il riquadro vuoto
