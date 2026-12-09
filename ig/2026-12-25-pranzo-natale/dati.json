@@ -1,0 +1,96 @@
+{
+ "occhiello": "25 dicembre, ore 13-18",
+ "titolo": "Pranzo di Natale",
+ "sezioni": [
+  {
+   "nome": "Antipasti",
+   "piatti": [
+    {
+     "nome": "Tagliere di salumi e gnocco fritto"
+    },
+    {
+     "nome": "Soufflé morbido alla zucca",
+     "nota": "con fonduta al Bitto"
+    },
+    {
+     "nome": "Carpaccio di salmone",
+     "nota": "marinato allo zucchero grezzo e agrumi"
+    },
+    {
+     "nome": "Cialda di polenta bergamasca",
+     "nota": "con spuma di paté di vitello"
+    }
+   ]
+  },
+  {
+   "nome": "Primi",
+   "piatti": [
+    {
+     "nome": "Riso Carnaroli riserva San Massimo",
+     "nota": "con purea di zucca, noci e Zola dolce"
+    },
+    {
+     "nome": "Raviolo del plin",
+     "nota": "con fondo bruno al Marsala e olio all'arancia"
+    }
+   ]
+  },
+  {
+   "nome": "Secondo",
+   "piatti": [
+    {
+     "nome": "Lingotto di scottona",
+     "nota": "con salsa di castagne e spuma di patate"
+    }
+   ]
+  },
+  {
+   "nome": "Dolce",
+   "piatti": [
+    {
+     "nome": "Panettone e pandoro",
+     "nota": "con creme al mascarpone e al cioccolato"
+    }
+   ]
+  }
+ ],
+ "prezzo": "95 euro a persona",
+ "compreso": "bambini fino a 12 anni 50 euro · prenotazioni 324 621 5900",
+ "pagine": [
+  {
+   "occhiello": "al centro del tavolo",
+   "titolo": "Si comincia insieme",
+   "testo": [
+    "Coppa di Parma, salame Felino DOP e pancetta pepata, con gnocco fritto, da condividere.",
+    "Poi tre antipasti in un unico piatto: zucca, salmone con melograno, polenta gratinata."
+   ]
+  },
+  {
+   "occhiello": "nei bicchieri",
+   "titolo": "Vino e brindisi",
+   "testo": [
+    "Acqua naturale e frizzante, vino bianco e rosso della nostra cantina, una bottiglia ogni quattro persone.",
+    "Spumante: un calice di prosecco per il brindisi con la torta. Vino e spumante in più si quotano a parte."
+   ]
+  },
+  {
+   "occhiello": "bambini fino a 12 anni, 50 euro",
+   "titolo": "Il menù bambini",
+   "testo": [
+    "Prosciutto cotto, salame e pepite di pollo.",
+    "Lasagnetta al ragù.",
+    "Polpette della nonna al sugo.",
+    "Panettone e pandoro."
+   ]
+  },
+  {
+   "occhiello": "25 dicembre, dalle 13 alle 18",
+   "titolo": "Prenotate il vostro tavolo",
+   "testo": [
+    "Su WhatsApp: 324 621 5900",
+    "Stefania Cassani",
+    "Tenuta Bagnolasca, Bagnolo Cremasco"
+   ]
+  }
+ ]
+}
