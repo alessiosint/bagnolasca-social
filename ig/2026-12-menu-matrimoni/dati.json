@@ -1,0 +1,85 @@
+{
+ "occhiello": "menù matrimoni",
+ "titolo": "Il vostro ricevimento",
+ "sezioni": [
+  {
+   "nome": "Primi, due a scelta",
+   "piatti": [
+    {
+     "nome": "Risotto mantecato al parmigiano",
+     "nota": "con punte di asparagi"
+    },
+    {
+     "nome": "Raviolone ripieno di ricotta e borragine",
+     "nota": "al burro chiarificato all'arancia"
+    },
+    {
+     "nome": "Garganello di pasta fresca",
+     "nota": "con calamaretti spillo e bottarga di cernia"
+    }
+   ]
+  },
+  {
+   "nome": "Secondo, uno a scelta",
+   "piatti": [
+    {
+     "nome": "Filetto di maialino",
+     "nota": "cotto a bassa temperatura, con salsa al rafano"
+    },
+    {
+     "nome": "Trancio di branzino",
+     "nota": "con salsa al pachino e olive taggiasche"
+    },
+    {
+     "nome": "Tagliata di manzo",
+     "nota": "con giardino di verdure e scalogno arrosto"
+    }
+   ]
+  },
+  {
+   "nome": "Per finire",
+   "piatti": [
+    {
+     "nome": "Buffet di frutta e torta a tre piani"
+    }
+   ]
+  }
+ ],
+ "prezzo": "Su misura per voi",
+ "compreso": "alcune delle scelte: per le altre, scriveteci",
+ "pagine": [
+  {
+   "occhiello": "l'aperitivo",
+   "titolo": "Sei finger food a scelta",
+   "testo": [
+    "Mini bun al pulled pork, bignè salato alle erbe, tartare di gambero rosso con lime e avocado.",
+    "Spuma di capra con pistacchi, crema di carote e mango, spiedini di pollo in salsa Yakitori."
+   ]
+  },
+  {
+   "occhiello": "a buffet",
+   "titolo": "Fritti, salumi e formaggi",
+   "testo": [
+    "Verdure, gamberi in foglia di salvia, fiori di zucca e zeppole, fritti al momento.",
+    "Prosciutto di Parma tagliato al coltello, coppa, salame Felino e mortadella.",
+    "Formaggi con confetture e mieli."
+   ]
+  },
+  {
+   "occhiello": "le isole in più",
+   "titolo": "Lo chef davanti a voi",
+   "testo": [
+    "Street food con arrosticini e bombette salentine, isola vegetariana, scrocchiarella.",
+    "Per il dolce: piccola pasticceria, dessert al cucchiaio e fontana di cioccolato."
+   ]
+  },
+  {
+   "occhiello": "a tavola",
+   "titolo": "Intolleranze e allergie",
+   "testo": [
+    "Per intolleranze, allergie o esigenze alimentari prepariamo menù alternativi, quotati a parte.",
+    "Raccontateci il vostro matrimonio: scriveteci."
+   ]
+  }
+ ]
+}

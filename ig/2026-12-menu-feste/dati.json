@@ -1,0 +1,78 @@
+{
+ "occhiello": "menù eventi",
+ "titolo": "Per le vostre feste",
+ "sezioni": [
+  {
+   "nome": "Buffet salato",
+   "piatti": [
+    {
+     "nome": "Paninetti, tramezzini, pizzette e focaccine",
+     "nota": "con brioches salate e sfoglie rustiche"
+    }
+   ]
+  },
+  {
+   "nome": "Finger food e primo",
+   "piatti": [
+    {
+     "nome": "Pizza, mini bun, mini hot dog e fritti",
+     "nota": "con salumi della tradizione"
+    },
+    {
+     "nome": "Un primo a scelta"
+    }
+   ]
+  },
+  {
+   "nome": "A tavola",
+   "piatti": [
+    {
+     "nome": "Finger a passaggio"
+    },
+    {
+     "nome": "Riso Carnaroli Tenuta Pavese",
+     "nota": "con caviale di melanzana, pomodori confit e ricotta salata"
+    },
+    {
+     "nome": "Stracotto di manzo al vino rosso e ginepro",
+     "nota": "con spuma di polenta e olio al rafano"
+    }
+   ]
+  }
+ ],
+ "prezzo": "Tre proposte",
+ "compreso": "per costi e disponibilità, scriveteci",
+ "pagine": [
+  {
+   "occhiello": "la prima",
+   "titolo": "Il buffet salato",
+   "testo": [
+    "Paninetti al latte, mini tramezzini, pizzette, mini brioches, sfoglie, patatine e nachos. Acqua, bibite, Spritz e prosecco.",
+    "È in sola consegna, senza servizio."
+   ]
+  },
+  {
+   "occhiello": "la seconda",
+   "titolo": "Finger food e primo",
+   "testo": [
+    "Tra i primi: riso allo zafferano e bacon, riso alla barbabietola con stracciatella, maccheroncini alle melanzane o con battuta di filetto."
+   ]
+  },
+  {
+   "occhiello": "la terza",
+   "titolo": "Il pranzo a tavola",
+   "testo": [
+    "Fassona battuta, hummus di ceci e gambero reale, bun colorati, crostone con mortadella e stracciatella.",
+    "Poi risotto e stracotto."
+   ]
+  },
+  {
+   "occhiello": "da aggiungere",
+   "titolo": "Open bar",
+   "testo": [
+    "Gin tonic, gin lemon, Negroni, Sbagliato, vodka lemon, vodka Red Bull e analcolici.",
+    "Si quota a parte. Scriveteci data e numero di ospiti."
+   ]
+  }
+ ]
+}
