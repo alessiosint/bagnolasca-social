@@ -6,7 +6,7 @@ import fregi
 H,FPS=1920,30
 BOX=(34,34,W-34,1736)
 BW,BH=BOX[2]-BOX[0],BOX[3]-BOX[1]
-DUR,SFUMA,FINE=2.3,0.55,2.8
+DUR,SFUMA,FINE=3.0,0.55,2.8
 
 def morbido(t): t=max(0,min(1,t)); return t*t*(3-2*t)
 
@@ -19,8 +19,13 @@ def inquadra(im,i,t):
     """Zoom lento, alternando avvicinamento e allontanamento, con lieve scorrimento."""
     z=1.0+0.10*(t if i%2==0 else 1-t)
     w,h=BW*1.14/z,BH*1.14/z
-    dx=(im.width-w)*(0.5+(0.22 if i%4<2 else -0.22)*(t-0.5))
-    dy=(im.height-h)*0.5
+    if im.width>BW*1.6:   # foto orizzontale: panoramica lungo la scena invece di un ritaglio fisso
+        a0,a1=(0.15,0.80) if i%2==0 else (0.85,0.20)
+        dx=(im.width-w)*(a0+(a1-a0)*morbido(t))
+    else:
+        dx=(im.width-w)*(0.5+(0.22 if i%4<2 else -0.22)*(t-0.5))
+    w,h=min(w,im.width),min(h,im.height)
+    dx=max(0,min(dx,im.width-w)); dy=(im.height-h)*0.5
     return im.resize((BW,BH),Image.BICUBIC,box=(dx,dy,dx+w,dy+h))
 
 def cornice():
