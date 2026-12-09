@@ -12,6 +12,7 @@ I testi vanno riportati come li scrive Alessio. Le pagine in più si creano da s
 import argparse, json, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageOps
 from genera import *
+import fregi
 
 def altezza(verticale): return 1920 if verticale else 1350
 
@@ -19,44 +20,44 @@ def firma(img, d, H, piede=140):
     draw_logo(img, W/2, H-piede, 96, TERRA)
 
 def foto(percorso, uscita, titolo=None, occhiello=None, verticale=False, finestra=False):
+    """Stile scelto il 9/12/2026: bordo stretto, foto grande, ghirigori in trasparenza."""
     H = altezza(verticale)
-    img, d = base(H)
-    alto = 210 if verticale else 84          # TikTok copre il bordo alto
-    sotto = 330 if titolo else 250
-    if verticale: sotto += 170               # e quello basso
-    box_w, box_h = W-168, H-alto-sotto
-    if finestra:                             # per i video: lascia il riquadro vuoto
-        pw, ph, x, y = box_w, box_h, 84, alto
-    else:
+    img = Image.new("RGB", (W, H), CREMA); d = ImageDraw.Draw(img)
+    d.rectangle([15, 15, W-16, H-16], outline=LINEA_SCURA, width=1)
+    sotto = 270 if titolo else 190
+    if verticale: sotto += 140               # TikTok copre il bordo basso
+    x0, y0, x1, y1 = 34, 34, W-34, H-sotto
+    if not finestra:
         im = ImageOps.exif_transpose(Image.open(percorso)).convert("RGB")
-        r = im.width/im.height
-        # si ritaglia al massimo il 20%; oltre, la foto tiene le sue proporzioni
-        rb = min(max(box_w/box_h, r*0.8), r*1.25)
-        pw, ph = (box_w, round(box_w/rb)) if rb >= box_w/box_h else (round(box_h*rb), box_h)
-        x, y = (W-pw)//2, alto + (box_h-ph)//2
-        img.paste(ImageOps.fit(im, (pw, ph), Image.LANCZOS, centering=(0.5, 0.45)), (x, y))
-        d.rectangle([x-1, y-1, x+pw, y+ph], outline=LINEA_SCURA, width=1)
-    base_y = alto+box_h
+        r, rb = im.width/im.height, (x1-x0)/(y1-y0)
+        if r > rb*1.6:                       # foto orizzontale: non si taglia oltre
+            h = round((x1-x0)/(r/1.25)); y0 += (y1-y0-h)//2; y1 = y0+h
+        img.paste(ImageOps.fit(im, (x1-x0, y1-y0), Image.LANCZOS, centering=(0.5, 0.5)), (x0, y0))
+        fregi.applica(img, (x0, y0, x1, y1))
+    base_y = H-sotto
     if titolo:
-        if occhiello: sp_text(d, (W/2, base_y+30), occhiello.upper(), f(SANS,19), TERRA, 8, center=True)
-        dim = 56
+        if occhiello: sp_text(d, (W/2, base_y+26), occhiello.upper(), f(SANS,18), TERRA, 8, center=True)
+        dim = 52
         while d.textlength(titolo, font=f(SERIF_IT,dim,400)) > W-2*M and dim > 30: dim -= 2
-        d.text((W/2, base_y+72), titolo, font=f(SERIF_IT,dim,400), fill=TERRA_SCURO, anchor="ma")
-        draw_logo(img, W/2, base_y+210, 80, TERRA)
+        d.text((W/2, base_y+60), titolo, font=f(SERIF_IT,dim,400), fill=TERRA_SCURO, anchor="ma")
+        draw_logo(img, W/2, base_y+190, 80, TERRA)
     else:
         draw_logo(img, W/2, base_y+80, 84, TERRA)
-        sp_text(d, (W/2, base_y+148), LUOGO, f(SANS,17), TERRA, 8, center=True)
+        sp_text(d, (W/2, base_y+140), LUOGO, f(SANS,17), TERRA, 8, center=True)
     if uscita: img.save(uscita, quality=93)
-    return img, (x, y, pw, ph)
+    return img, (x0, y0, x1-x0, y1-y0)
 
 def video(percorso, uscita, titolo=None, occhiello=None):
     fondo, (x, y, w, h) = foto(None, None, titolo, occhiello, verticale=True, finestra=True)
     w -= w % 2; h -= h % 2
     with tempfile.TemporaryDirectory() as tmp:
         p = os.path.join(tmp, "fondo.png"); fondo.save(p)
-        filtro = (f"[1:v]scale={w}:{h}:force_original_aspect_ratio=decrease[v];"
-                  f"[0:v][v]overlay={x}+({w}-w)/2:{y}+({h}-h)/2:shortest=1,format=yuv420p[o]")
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-loop","1","-i",p,"-i",percorso,
+        sopra = Image.new("RGBA", fondo.size, fregi.ORO+(0,))
+        sopra.putalpha(fregi.strato(fondo.size, (x, y, x+w, y+h)))
+        q = os.path.join(tmp, "fregi.png"); sopra.save(q)
+        filtro = (f"[1:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}[v];"
+                  f"[0:v][v]overlay={x}:{y}:shortest=1[b];[b][2:v]overlay=0:0,format=yuv420p[o]")
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-loop","1","-i",p,"-i",percorso,"-i",q,
                         "-filter_complex",filtro,"-map","[o]","-map","1:a?","-r","30",
                         "-c:v","libx264","-crf","21","-c:a","aac","-movflags","+faststart",uscita], check=True)
 
