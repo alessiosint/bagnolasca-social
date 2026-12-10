@@ -3,6 +3,7 @@ LAMPADE: foto con punti luce ben staccati dal fondo (apre e chiude). Foto 9:16 g
 Con --prova salva solo alcuni fotogrammi in USCITA (cartella)."""
 import sys, os, subprocess, wave
 import numpy as np, cv2
+import musica
 from PIL import Image, ImageDraw, ImageFilter
 from genera import *
 H,FPS=1920,30
@@ -120,11 +121,11 @@ def costruisci(percorsi):
     chiaro_base=luce(lampade)
     inizio=[0.10+i*0.27 for i in range(len(pt))]
     tutto=inizio[-1]+0.30 if pt else 0.3
-    D0,D,TR,FINE=tutto+1.5,2.25,0.75,3.4
+    D0,D,TR,FINE=3.0,3.0,0.75,4.5
     n=len(foto); inizi=[D0+i*D for i in range(n)]; t_fine=D0+n*D; totale=t_fine+FINE
 
     domanda=riga("E quando fa buio?",1262,92)
-    scritte=[riga(x,1300,66) for x in ("si accende il cortile","le luci si specchiano","la sera resta fuori","e dentro si fa festa")][:n]
+    scritte=[riga(x,1300,66) for x in ("si accende il cortile","le luci si specchiano","il cielo diventa blu","la sera resta fuori","e dentro si fa festa")][:n]
     piccolo=logo_strato(1478,132)
     grande=logo_strato(800,320)
     nome=riga("Tenuta Bagnolasca",1020,82)
@@ -186,7 +187,7 @@ def costruisci(percorsi):
             metti(img,invito,morbido((u-1.75)/0.45))
         return img
 
-    eventi=inizio+inizi+[t_fine+0.55]
+    eventi=inizio
     return fotogramma,totale,eventi
 
 # ---------- suono originale: tappeto caldo e un rintocco a ogni accensione ----------
@@ -222,7 +223,7 @@ def main():
         for t in (0.05,0.55,1.2,2.3,3.55,4.9,6.0,8.4,10.6,totale-3.0,totale-0.2):
             cv2.imwrite(f"{uscita}/{t:05.2f}.jpg",fotogramma(t))
         print(totale,[round(e,2) for e in eventi]); return
-    wav=uscita+".wav"; suono(wav,totale,eventi)
+    wav=uscita+".wav"; musica.componi("lounge",totale,totale-4.5,wav,eventi)
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
         "-i",wav,"-shortest","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
         "-movflags","+faststart",uscita],stdin=subprocess.PIPE)
